@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄河馆脉 · M3 省际协同</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="m3">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 17c4-6 6 2 9-4s5 1 9-5" stroke="#E7C79B" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3 21c4-6 6 2 9-4s5 1 9-5" stroke="#C07A3A" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">黄河馆脉</span>
+      <span class="brand-sub">Yellow River Museum Atlas</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a data-nav="index" href="index.html">总览</a>
+    <a data-nav="m1" href="m1.html">空间格局</a>
+    <a data-nav="m2" href="m2.html">区域关联</a>
+    <a data-nav="m3" href="m3.html">省际协同</a>
+    <a data-nav="m4" href="m4.html">馆藏与服务</a>
+    <a data-nav="data" href="data.html">数据说明</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button">◐</button>
+</header>
+
+<main class="page">
+  <div class="detail-head">
+    <div>
+      <a class="back" href="index.html">← 返回总览</a>
+      <h1 class="detail-title">M3 省际协同</h1>
+      <p class="card-sub" style="margin:6px 0 0">九省区差距在哪？哪些省区在空间邻近、类型互补、经济支撑上更具协同潜力？</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><b>核心结论</b>陕西进入前 10 配对中的 7 组，是样本中的协同枢纽；权重改变时首位会变，协同是代理指标。</div>
+
+  <section class="kpis" aria-label="省际协同指标">
+    <div class="kpi"><div class="k-label">省区</div><div class="k-value">9<small>个</small></div><div class="k-note">45 家样本馆</div></div>
+    <div class="kpi"><div class="k-label">样本馆密度最高</div><div class="k-value" id="kDensity" style="font-size:22px">—</div><div class="k-note">每百万人，样本口径</div></div>
+    <div class="kpi"><div class="k-label">人均参观最高</div><div class="k-value" id="kVisits" style="font-size:22px">—</div><div class="k-note">次/人，样本馆口径</div></div>
+    <div class="kpi"><div class="k-label">协同潜力首位</div><div class="k-value" id="kPair" style="font-size:21px">—</div><div class="k-note">0–1 代理指标</div></div>
+  </section>
+
+  <section class="weight-panel" aria-label="协同权重">
+    <div class="weight-head"><b>协同权重（可拖动）</b><span>拖动滑块，看协同排名怎么变；默认三项等权</span></div>
+    <div class="weight-grid">
+      <label class="weight-item">空间邻近
+        <input id="wProx" type="range" min="0" max="100" step="5" value="50"><output id="vProx">50</output>
+      </label>
+      <label class="weight-item">类型互补
+        <input id="wComp" type="range" min="0" max="100" step="5" value="50"><output id="vComp">50</output>
+      </label>
+      <label class="weight-item">经济支撑
+        <input id="wEcon" type="range" min="0" max="100" step="5" value="50"><output id="vEcon">50</output>
+      </label>
+      <button class="btn ghost" id="wReset" type="button">恢复等权</button>
+    </div>
+    <p class="weight-note" id="weightNote">当前权重：空间邻近 33% · 类型互补 33% · 经济支撑 33%</p>
+  </section>
+
+  <div class="grid">
+    <section class="card span-7">
+      <div class="card-head"><h2>省际指标热力图</h2><span class="hint">z 分数；蓝色高于均值，红色低于均值</span></div>
+      <div id="heatmap" class="chart" style="height:440px"></div>
+      <p class="card-sub" style="margin-top:2px">密度与人均参观基于 45 家样本馆，不是全省博物馆总量；跨省比较仅用于本样本。</p>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head"><h2>经济支撑 × 供给密度</h2><span class="hint">点大小 = 样本馆数</span></div>
+      <div id="scatter" class="chart" style="height:440px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>协同潜力 Top 10</h2><span class="hint">空间邻近 + 类型互补 + 经济支撑</span></div>
+      <div id="synergy" class="chart" style="height:360px"></div>
+      <div class="explain"><b>怎么看：</b>条形越长，协同潜力越高；拖动上方滑块改变三项权重，排名会实时变化。0–1 是代理指标，不代表真实合作基础。</div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>样本馆人均参观量</h2><span class="hint">次/人；点击查看该省馆</span></div>
+      <div id="rank" class="chart" style="height:360px"></div>
+    </section>
+
+    <section class="card span-12">
+      <div class="card-head"><h2>协同网络</h2><span class="hint">节点大小 = 样本馆数；线粗 = 协同得分 Top 12；点击省份查看该省馆</span></div>
+      <div id="network" class="chart" style="height:440px"></div>
+      <div class="explain"><b>怎么看：</b>连线越粗，协同潜力越高；拖动权重滑块，网络会实时重排；节点位置按省域样本馆质心映射。</div>
+    </section>
+  </div>
+
+  <details class="table-details">
+    <summary>查看协同潜力 Top 10 明细（空间邻近 / 类型互补 / 经济支撑）</summary>
+    <div class="table-wrap" style="margin-top:8px">
+      <table class="data">
+        <thead><tr><th>配对</th><th class="num">空间邻近</th><th class="num">类型互补</th><th class="num">经济支撑</th><th class="num">协同得分</th></tr></thead>
+        <tbody id="synergyTbody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head"><h2>省际指标表</h2><span class="hint">9 省区；样本馆口径</span></div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th>省区</th><th class="num">样本馆</th><th class="num">一级馆</th><th class="num">参观量 / 万</th><th class="num">人均参观 / 次</th><th class="num">密度 / 百万人</th><th class="num">人均GDP / 万元</th><th class="num">旅游占GDP</th><th>协同首选</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="rule"></div>
+  区域经济为 2024 年；参观量为 2023–2025 年。协同潜力为“空间邻近 + 类型互补 + 经济支撑”的可调权重代理指标，不做因果推断。详见 <a href="data.html">数据说明</a>。
+</footer>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/china-geo.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/museums.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  var provs = A.provinceAggregates(window.MUSEUMS || []);
+  var pairs = A.synergyPairs(provs, [50, 50, 50]);
+
+  var maxDensity = provs.slice().sort(function (a, b) { return b.perMillion - a.perMillion; })[0];
+  var maxVisits = provs.slice().sort(function (a, b) { return b.visPerCap - a.visPerCap; })[0];
+  var topPair = pairs[0];
+
+  document.getElementById("kDensity").textContent = maxDensity.province + " " + maxDensity.perMillion.toFixed(2);
+  document.getElementById("kVisits").textContent = maxVisits.province + " " + maxVisits.visPerCap.toFixed(2);
+  document.getElementById("kPair").textContent = topPair.a + "—" + topPair.b + " " + topPair.score.toFixed(2);
+
+  var heat = A.setChart("heatmap", A.m3HeatmapOption(provs));
+  heat.off("click");
+  heat.on("click", function (p) {
+    if (p.data && p.data.province) location.href = "m1.html?province=" + encodeURIComponent(p.data.province);
+  });
+
+  var sc = A.setChart("scatter", A.m3ScatterOption(provs));
+  sc.off("click");
+  sc.on("click", function (p) {
+    if (p.data && p.data.name) location.href = "m1.html?province=" + encodeURIComponent(p.data.name);
+  });
+
+  var wq = new URLSearchParams(location.search);
+  [["wProx", "wp"], ["wComp", "wc"], ["wEcon", "we"]].forEach(function (pair) {
+    var v = wq.get(pair[1]);
+    if (v !== null && v !== "") {
+      document.getElementById(pair[0]).value = v;
+      document.getElementById("v" + pair[0].slice(1)).textContent = v;
+    }
+  });
+  renderSynergy();
+
+  var rank = A.setChart("rank", A.m3RankOption(provs));
+  rank.off("click");
+  rank.on("click", function (p) {
+    if (p.data && p.data.name) location.href = "m1.html?province=" + encodeURIComponent(p.data.name);
+  });
+
+  function renderSynergy() {
+    var w = ["wProx", "wComp", "wEcon"].map(function (id) { return Number(document.getElementById(id).value); });
+    var sum = w[0] + w[1] + w[2];
+    try {
+      var up = new URLSearchParams(location.search);
+      up.set("wp", w[0]); up.set("wc", w[1]); up.set("we", w[2]);
+      history.replaceState(null, "", "m3.html?" + up.toString());
+    } catch (e) {}
+    pairs = A.synergyPairs(provs, w);
+    topPair = pairs[0];
+    document.getElementById("kPair").textContent = topPair.a + "—" + topPair.b + " " + topPair.score.toFixed(2);
+    var pct = sum > 0 ? w.map(function (x) { return Math.round(x / sum * 100); }) : [33, 33, 34];
+    document.getElementById("weightNote").textContent =
+      "当前权重：空间邻近 " + pct[0] + "% · 类型互补 " + pct[1] + "% · 经济支撑 " + pct[2] + "%" +
+      (sum > 0 ? "" : "（全为 0，按等权）");
+
+    A.setChart("synergy", A.m3SynergyOption(pairs));
+
+    var net = A.setChart("network", A.m3NetworkOption(provs, pairs));
+    net.off("click");
+    net.on("click", function (p) {
+      if (p.dataType === "node" && p.data && p.data.name) location.href = "m1.html?province=" + encodeURIComponent(p.data.name);
+    });
+
+    document.getElementById("synergyTbody").innerHTML = pairs.slice(0, 10).map(function (p) {
+      return "<tr><td>" + A.esc(p.a) + "—" + A.esc(p.b) + "</td>" +
+        '<td class="num">' + p.proximity.toFixed(2) + "</td>" +
+        '<td class="num">' + p.complement.toFixed(2) + "</td>" +
+        '<td class="num">' + p.econ.toFixed(2) + "</td>" +
+        '<td class="num"><b>' + p.score.toFixed(3) + "</b></td></tr>";
+    }).join("");
+
+    var partner = {};
+    pairs.forEach(function (p) {
+      if (!partner[p.a]) partner[p.a] = { name: p.b, score: p.score };
+      if (!partner[p.b]) partner[p.b] = { name: p.a, score: p.score };
+    });
+    document.getElementById("tbody").innerHTML = provs.map(function (p) {
+      var pt = partner[p.province];
+      return "<tr>" +
+        "<td>" + A.esc(p.province) + "</td>" +
+        '<td class="num">' + p.count + "</td>" +
+        '<td class="num">' + p.first + "</td>" +
+        '<td class="num">' + A.fmt(p.visitors, 1) + "</td>" +
+        '<td class="num">' + A.fmt(p.visPerCap, 3) + "</td>" +
+        '<td class="num">' + A.fmt(p.perMillion, 3) + "</td>" +
+        '<td class="num">' + A.fmt(p.gdpPerCap, 2) + "</td>" +
+        '<td class="num">' + A.pct(p.tourismShare, 1) + "</td>" +
+        "<td>" + (pt ? A.esc(pt.name) + "（" + pt.score.toFixed(2) + "）" : "—") + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  ["wProx", "wComp", "wEcon"].forEach(function (id) {
+    var el = document.getElementById(id);
+    var out = document.getElementById("v" + id.slice(1));
+    el.addEventListener("input", function () {
+      out.textContent = el.value;
+      renderSynergy();
+    });
+  });
+  document.getElementById("wReset").addEventListener("click", function () {
+    [["wProx", "vProx"], ["wComp", "vComp"], ["wEcon", "vEcon"]].forEach(function (pair) {
+      document.getElementById(pair[0]).value = 50;
+      document.getElementById(pair[1]).textContent = "50";
+    });
+    renderSynergy();
+  });
+
+  window.__render = function () {
+    heat = A.setChart("heatmap", A.m3HeatmapOption(provs));
+    heat.off("click");
+    heat.on("click", function (p) {
+      if (p.data && p.data.province) location.href = "m1.html?province=" + encodeURIComponent(p.data.province);
+    });
+    sc = A.setChart("scatter", A.m3ScatterOption(provs));
+    sc.off("click");
+    sc.on("click", function (p) {
+      if (p.data && p.data.name) location.href = "m1.html?province=" + encodeURIComponent(p.data.name);
+    });
+    renderSynergy();
+    rank = A.setChart("rank", A.m3RankOption(provs));
+    rank.off("click");
+    rank.on("click", function (p) {
+      if (p.data && p.data.name) location.href = "m1.html?province=" + encodeURIComponent(p.data.name);
+    });
+  };
+})();
+</script>
+</body>
+</html>

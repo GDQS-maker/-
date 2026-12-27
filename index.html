@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄河馆脉 · 总览</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="index">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 17c4-6 6 2 9-4s5 1 9-5" stroke="#E7C79B" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3 21c4-6 6 2 9-4s5 1 9-5" stroke="#C07A3A" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">黄河馆脉</span>
+      <span class="brand-sub">Yellow River Museum Atlas</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a data-nav="index" href="index.html">总览</a>
+    <a data-nav="m1" href="m1.html">空间格局</a>
+    <a data-nav="m2" href="m2.html">区域关联</a>
+    <a data-nav="m3" href="m3.html">省际协同</a>
+    <a data-nav="m4" href="m4.html">馆藏与服务</a>
+    <a data-nav="data" href="data.html">数据说明</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button">◐</button>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <svg class="river" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-30,205 C120,110 235,240 360,165 S540,55 665,120 S845,235 985,150 S1130,45 1230,95" stroke="#C07A3A" stroke-width="2.2" opacity=".55"/>
+      <path d="M-30,225 C130,130 245,250 370,180 S550,75 675,140 S855,250 995,170 S1140,65 1240,115" stroke="#E7C79B" stroke-width=".9" opacity=".35"/>
+    </svg>
+    <div style="position:relative;z-index:1">
+      <div class="hero-kicker">《人工智能导论》实验四 · 智能体编程</div>
+      <h1>黄河馆脉 <span class="ver">v1.1</span></h1>
+      <div class="hero-sub">黄河流域博物馆空间协同分析平台</div>
+      <div class="hero-meta">45 家博物馆 · 9 省区 · 2024 年为主 · 面向文旅管理者与馆方决策者</div>
+    </div>
+    <div class="hero-q">
+      <div class="label">一句话核心问题</div>
+      <p>黄河流域 45 家博物馆在空间上如何分布、与区域发展是否匹配、省际差距与协同机会在哪里？</p>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="关键指标">
+    <div class="kpi">
+      <div class="k-label">博物馆</div>
+      <div class="k-value" id="kpiMuseums">45<small>家</small></div>
+      <div class="k-note">覆盖 9 省区 34 个城市</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">国家一级馆</div>
+      <div class="k-value" id="kpiFirst">33<small>家</small></div>
+      <div class="k-note">占 73%，名单质量高</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">年参观量合计</div>
+      <div class="k-value" id="kpiVisitors">6,860.1<small>万</small></div>
+      <div class="k-note">45 家口径，年份 2023–2025</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">馆藏深采</div>
+      <div class="k-value" id="kpiDeep">13<small>家</small></div>
+      <div class="k-note">要求 ≥10 家，已达标</div>
+    </div>
+  </section>
+
+  <div style="margin:18px 0 0;font-size:13px;font-weight:700;color:var(--ink)">三句话看懂 <span style="font-weight:400;color:var(--muted);font-size:11px">基于 45 家样本馆</span></div>
+  <section class="findings" aria-label="结论速览">
+    <div class="finding"><span class="f-tag">空间</span><b>西安—郑州—洛阳—太原—济南</b><p>45 家馆集中在省会与区域中心；青海、四川、宁夏相对稀疏。</p></div>
+    <div class="finding"><span class="f-tag">关联</span><b>西安 +3.38σ，成都 −3.14σ</b><p>GDP 与参观量中等相关（r=0.56）；经济强不等于博物馆热度高。</p></div>
+    <div class="finding"><span class="f-tag">协同</span><b>内蒙古—陕西 0.63</b><p>样本馆密度青海最高、人均参观陕西最高；陕西进入前 10 配对中的 7 组。</p></div>
+  </section>
+
+  <div class="grid">
+    <section class="card span-8">
+      <div class="card-head">
+        <h2>空间分布</h2>
+        <span class="hint">点位大小 = 年参观量，颜色 = 等级</span>
+      </div>
+      <div class="legend" style="margin:2px 0 4px">
+        <span class="item"><span class="swatch dot" style="background:var(--lv1)"></span>一级</span>
+        <span class="item"><span class="swatch dot" style="background:var(--lv2)"></span>二级</span>
+        <span class="item"><span class="swatch dot" style="background:var(--lv3)"></span>三级</span>
+        <span class="item"><span class="swatch dot" style="background:var(--lv4)"></span>未定级</span>
+        <span class="item" style="color:var(--muted)">点击点位查看博物馆详情</span>
+      </div>
+      <div id="map" class="chart map"></div>
+    </section>
+
+    <aside class="span-4" style="display:grid;grid-template-rows:1fr 1fr;gap:16px;min-width:0">
+      <section class="card">
+        <div class="card-head"><h2>省域馆数</h2><span class="hint">点击筛选</span></div>
+        <div id="provinceBar" class="chart" style="height:190px"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>参观量 Top 8</h2><span class="hint">万人次 / 年</span></div>
+        <div id="topMuseums" class="chart" style="height:190px"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="modules" aria-label="分析模块">
+    <a class="module" href="m1.html">
+      <span class="m-no">M1</span>
+      <h3>空间格局</h3>
+      <p>45 家馆集聚在哪些城市？哪些地市是空白区？地图、省域对比与建馆时间轴。</p>
+      <span class="m-foot">进入模块 →</span>
+    </a>
+    <a class="module" href="m2.html">
+      <span class="m-no">M2</span>
+      <h3>区域关联</h3>
+      <p>博物馆资源与城市 GDP、旅游收入是否匹配？散点、错位条与旅游依赖度。</p>
+      <span class="m-foot">进入模块 →</span>
+    </a>
+    <a class="module" href="m3.html">
+      <span class="m-no">M3</span>
+      <h3>省际协同</h3>
+      <p>九省区差距与互补性：热力图、经济×密度散点、协同潜力 Top 10。</p>
+      <span class="m-foot">进入模块 →</span>
+    </a>
+    <a class="module" href="m4.html">
+      <span class="m-no">M4</span>
+      <h3>馆藏与服务</h3>
+      <p>13 家重点馆：藏品总量、珍贵文物占比、类别覆盖矩阵、规模×占比散点。</p>
+      <span class="m-foot">进入模块 →</span>
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="rule"></div>
+  数据来源：国家文物局全国博物馆年度报告信息系统、2021 年度全国博物馆名录、各馆官网与省市统计公报。地图边界 © OpenStreetMap contributors（ODbL）。
+  本平台为课程作业，口径与缺失说明见 <a href="data.html">数据说明</a>。
+</footer>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/china-geo.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/museums.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  var meta = window.DATA_META || {};
+  var museums = window.MUSEUMS || [];
+
+  document.getElementById("kpiMuseums").innerHTML = (meta.museumCount || museums.length) + "<small>家</small>";
+  document.getElementById("kpiFirst").innerHTML = (meta.firstClass || 0) + "<small>家</small>";
+  document.getElementById("kpiVisitors").innerHTML = A.fmt(meta.totalVisitors || 0, 1) + "<small>万</small>";
+  document.getElementById("kpiDeep").innerHTML = (meta.deepCount || 0) + "<small>家</small>";
+
+  var mapChart, provChart, topChart;
+
+  function bind() {
+    mapChart = A.setChart("map", A.mapOption(museums));
+    mapChart.off("click");
+    mapChart.on("click", function (p) {
+      if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "index");
+    });
+
+    provChart = A.setChart("provinceBar", A.provinceBarOption(museums, {}));
+    provChart.off("click");
+    provChart.on("click", function (p) {
+      location.href = "m1.html?province=" + encodeURIComponent(p.name);
+    });
+
+    topChart = A.setChart("topMuseums", A.topMuseumsOption(museums, {}));
+    topChart.off("click");
+    topChart.on("click", function (p) {
+      if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "index");
+    });
+  }
+
+  bind();
+  window.__render = bind;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄河馆脉 · M1 空间格局</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="m1">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 17c4-6 6 2 9-4s5 1 9-5" stroke="#E7C79B" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3 21c4-6 6 2 9-4s5 1 9-5" stroke="#C07A3A" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">黄河馆脉</span>
+      <span class="brand-sub">Yellow River Museum Atlas</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a data-nav="index" href="index.html">总览</a>
+    <a data-nav="m1" href="m1.html">空间格局</a>
+    <a data-nav="m2" href="m2.html">区域关联</a>
+    <a data-nav="m3" href="m3.html">省际协同</a>
+    <a data-nav="m4" href="m4.html">馆藏与服务</a>
+    <a data-nav="data" href="data.html">数据说明</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button">◐</button>
+</header>
+
+<main class="page">
+  <div class="detail-head">
+    <div>
+      <a class="back" href="index.html">← 返回总览</a>
+      <h1 class="detail-title">M1 空间格局</h1>
+      <p class="card-sub" style="margin:6px 0 0">45 家馆集聚在哪些城市？哪些地市是空白区？点位大小表示年参观量，颜色表示等级。</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><b>核心结论</b>样本馆集中在西安—郑州—洛阳—太原—济南；青海、四川、宁夏相对稀疏；1950 年代是建馆高峰。</div>
+
+  <section class="filters" aria-label="筛选">
+    <div class="field">
+      <label for="fProvince">省份</label>
+      <select id="fProvince"><option value="">全部</option></select>
+    </div>
+    <div class="field">
+      <label for="fType">类型</label>
+      <select id="fType"><option value="">全部</option></select>
+    </div>
+    <div class="field">
+      <label for="fLevel">等级</label>
+      <select id="fLevel">
+        <option value="">全部</option>
+        <option value="一级">一级</option>
+        <option value="二级">二级</option>
+        <option value="三级">三级</option>
+        <option value="未定级">未定级</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fFree">免费开放</label>
+      <select id="fFree"><option value="">全部</option><option value="是">是</option><option value="否">否</option></select>
+    </div>
+    <div class="field">
+      <label for="fFrom">成立年从</label>
+      <input id="fFrom" type="number" inputmode="numeric" min="1900" max="2025" placeholder="1919">
+    </div>
+    <div class="field">
+      <label for="fTo">到</label>
+      <input id="fTo" type="number" inputmode="numeric" min="1900" max="2025" placeholder="2021">
+    </div>
+    <div class="field">
+      <label for="fQ">搜索</label>
+      <input id="fQ" type="search" placeholder="馆名或城市">
+    </div>
+    <button class="btn ghost" id="fReset" type="button">重置</button>
+  </section>
+
+  <section class="kpis" aria-label="筛选结果">
+    <div class="kpi"><div class="k-label">当前馆数</div><div class="k-value" id="kCount">45<small>家</small></div><div class="k-note">按当前筛选条件</div></div>
+    <div class="kpi"><div class="k-label">覆盖城市</div><div class="k-value" id="kCities">34<small>个</small></div><div class="k-note">去重地级市</div></div>
+    <div class="kpi"><div class="k-label">年参观量合计</div><div class="k-value" id="kVisitors">—</div><div class="k-note">仅有数据的馆</div></div>
+    <div class="kpi"><div class="k-label">成立年份中位数</div><div class="k-value" id="kMedian">—</div><div class="k-note">按当前筛选</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card span-7">
+      <div class="card-head"><h2>空间分布</h2><span class="hint">可缩放拖动；点击点位查看详情</span></div>
+      <div class="legend" style="margin-bottom:4px">
+        <span class="item"><span class="swatch dot" style="background:var(--lv1)"></span>一级</span>
+        <span class="item"><span class="swatch dot" style="background:var(--lv2)"></span>二级</span>
+        <span class="item"><span class="swatch dot" style="background:var(--lv3)"></span>三级</span>
+        <span class="item"><span class="swatch dot" style="background:var(--lv4)"></span>未定级</span>
+      </div>
+      <div id="map" class="chart map"></div>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head"><h2 id="barTitle">省域馆数</h2><span class="hint" id="barHint">点击省份筛选</span></div>
+      <div id="provinceBar" class="chart" style="height:480px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>建馆年代</h2><span class="hint">按成立年份每十年汇总</span></div>
+      <div id="decade" class="chart" style="height:300px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>类型构成</h2><span class="hint">点击类型筛选</span></div>
+      <div id="types" class="chart" style="height:300px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>城市参观量 Top 10</h2><span class="hint">点击条形搜索该市</span></div>
+      <div id="cityTop" class="chart" style="height:340px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>省域 × 类型结构</h2><span class="hint">点击色块筛选类型</span></div>
+      <div id="provinceType" class="chart" style="height:340px"></div>
+    </section>
+  </div>
+
+  <details class="table-details">
+    <summary id="tableSummary">查看筛选结果数据表</summary>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>博物馆</th><th>省市</th><th>等级</th><th class="num">成立</th>
+            <th class="num">参观量 / 万</th><th class="num">展览</th><th>藏品总量</th><th class="num">珍贵占比</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<footer class="footer">
+  <div class="rule"></div>
+  数据：国家文物局全国博物馆年度报告信息系统、2021 年度全国博物馆名录、各馆官网与省市统计公报。参观量年份为 2023–2025 年，详见 <a href="data.html">数据说明</a>。
+</footer>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/china-geo.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/museums.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  var museums = window.MUSEUMS || [];
+  var state = { province: "", type: "", level: "", free: "", from: "", to: "", q: "" };
+  var params = new URLSearchParams(location.search);
+  ["province", "type", "level", "free", "from", "to", "q"].forEach(function (k) {
+    if (params.get(k)) state[k] = params.get(k);
+  });
+
+  var el = {
+    province: document.getElementById("fProvince"),
+    type: document.getElementById("fType"),
+    level: document.getElementById("fLevel"),
+    free: document.getElementById("fFree"),
+    from: document.getElementById("fFrom"),
+    to: document.getElementById("fTo"),
+    q: document.getElementById("fQ"),
+    reset: document.getElementById("fReset")
+  };
+
+  A.provinceList().forEach(function (p) {
+    var o = document.createElement("option"); o.value = p; o.textContent = p; el.province.appendChild(o);
+  });
+  A.typeList().forEach(function (t) {
+    var o = document.createElement("option"); o.value = t; o.textContent = t; el.type.appendChild(o);
+  });
+  el.province.value = state.province;
+  el.type.value = state.type;
+  el.level.value = state.level;
+  el.free.value = state.free;
+  el.from.value = state.from;
+  el.to.value = state.to;
+  el.q.value = state.q;
+
+  function filtered() {
+    return museums.filter(function (m) {
+      if (state.province && m.province !== state.province) return false;
+      if (state.type && m.type !== state.type) return false;
+      if (state.level && m.level !== state.level) return false;
+      if (state.free && m.free !== state.free) return false;
+      if (state.from && m.founded != null && m.founded < Number(state.from)) return false;
+      if (state.to && m.founded != null && m.founded > Number(state.to)) return false;
+      if (state.q) {
+        var q = state.q.toLowerCase();
+        if ((m.name + " " + m.city + " " + m.province).toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function median(nums) {
+    if (!nums.length) return null;
+    var s = nums.slice().sort(function (a, b) { return a - b; });
+    var mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  function syncUrl() {
+    var p = new URLSearchParams();
+    Object.keys(state).forEach(function (k) { if (state[k]) p.set(k, state[k]); });
+    var qs = p.toString();
+    history.replaceState(null, "", "m1.html" + (qs ? "?" + qs : ""));
+  }
+
+  function tableRows(rows) {
+    var body = document.getElementById("tbody");
+    body.innerHTML = rows.map(function (m) {
+      var back = A.currentQuery();
+      return "<tr>" +
+        '<td><a href="' + A.museumUrl(m.id, back) + '">' + A.esc(m.name) + "</a></td>" +
+        "<td>" + A.esc(m.province) + " · " + A.esc(m.city) + "</td>" +
+        '<td><span class="badge level-' + A.esc(m.level) + '">' + A.esc(m.level) + "</span></td>" +
+        '<td class="num">' + (m.founded || "—") + "</td>" +
+        '<td class="num">' + (m.visitors != null ? A.fmt(m.visitors, 1) : "—") + "</td>" +
+        '<td class="num">' + (m.exhibitions != null ? m.exhibitions : "—") + "</td>" +
+        "<td>" + A.esc(m.collectionText || "—") + "</td>" +
+        '<td class="num">' + (m.preciousShare != null ? A.pct(m.preciousShare, 1) : "—") + "</td>" +
+        "</tr>";
+    }).join("");
+    document.getElementById("tableSummary").textContent = "查看筛选结果数据表（" + rows.length + " 家）";
+  }
+
+  var mapChart, provChart, decadeChart, typeChart, cityTopChart, provinceTypeChart;
+
+  function render() {
+    var rows = filtered();
+    var visitors = rows.filter(function (m) { return m.visitors != null; });
+    var total = visitors.reduce(function (s, m) { return s + m.visitors; }, 0);
+    var cities = new Set(rows.map(function (m) { return m.city; }));
+    document.getElementById("kCount").innerHTML = rows.length + "<small>家</small>";
+    document.getElementById("kCities").innerHTML = cities.size + "<small>个</small>";
+    document.getElementById("kVisitors").innerHTML = A.fmt(total, 1) + "<small>万</small>";
+    var med = median(rows.map(function (m) { return m.founded; }).filter(function (v) { return v != null; }));
+    document.getElementById("kMedian").textContent = med == null ? "—" : Math.round(med);
+
+    mapChart = A.setChart("map", A.mapOption(rows, {}));
+    mapChart.off("click");
+    mapChart.on("click", function (p) {
+      if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, A.currentQuery());
+    });
+
+    document.getElementById("barTitle").textContent = state.province ? "城市馆数" : "省域馆数";
+    document.getElementById("barHint").textContent = state.province ? "当前省份内" : "点击省份筛选";
+    if (state.province) {
+      provChart = A.setChart("provinceBar", A.cityBarOption(rows, {}));
+      provChart.off("click");
+    } else {
+      provChart = A.setChart("provinceBar", A.provinceBarOption(rows, {}));
+      provChart.off("click");
+      provChart.on("click", function (p) {
+        state.province = p.name;
+        el.province.value = state.province;
+        syncUrl(); render();
+      });
+    }
+
+    decadeChart = A.setChart("decade", A.decadeOption(rows, {}));
+    typeChart = A.setChart("types", A.typeBarOption(rows, { selectedType: state.type }));
+    typeChart.off("click");
+    typeChart.on("click", function (p) {
+      state.type = state.type === p.name ? "" : p.name;
+      el.type.value = state.type;
+      syncUrl(); render();
+    });
+
+    cityTopChart = A.setChart("cityTop", A.cityTopOption(rows));
+    cityTopChart.off("click");
+    cityTopChart.on("click", function (p) {
+      if (p.data && p.data.name) {
+        state.q = p.data.name;
+        el.q.value = state.q;
+        syncUrl(); render();
+      }
+    });
+
+    provinceTypeChart = A.setChart("provinceType", A.provinceTypeOption(rows));
+    provinceTypeChart.off("click");
+    provinceTypeChart.on("click", function (p) {
+      if (p.seriesName) {
+        state.type = state.type === p.seriesName ? "" : p.seriesName;
+        el.type.value = state.type;
+        syncUrl(); render();
+      }
+    });
+
+    tableRows(rows);
+    syncUrl();
+  }
+
+  function bind() {
+    [["province", el.province], ["type", el.type], ["level", el.level], ["free", el.free], ["from", el.from], ["to", el.to], ["q", el.q]].forEach(function (pair) {
+      pair[1].addEventListener("input", function () {
+        state[pair[0]] = pair[1].value.trim();
+        render();
+      });
+      pair[1].addEventListener("change", function () {
+        state[pair[0]] = pair[1].value.trim();
+        render();
+      });
+    });
+    el.reset.addEventListener("click", function () {
+      state = { province: "", type: "", level: "", free: "", from: "", to: "", q: "" };
+      el.province.value = ""; el.type.value = ""; el.level.value = ""; el.free.value = "";
+      el.from.value = ""; el.to.value = ""; el.q.value = "";
+      render();
+    });
+  }
+
+  bind();
+  render();
+  window.__render = render;
+})();
+</script>
+</body>
+</html>

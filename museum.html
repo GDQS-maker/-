@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博物馆详情 · 黄河馆脉</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="museum">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 17c4-6 6 2 9-4s5 1 9-5" stroke="#E7C79B" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3 21c4-6 6 2 9-4s5 1 9-5" stroke="#C07A3A" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">黄河馆脉</span>
+      <span class="brand-sub">Yellow River Museum Atlas</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a data-nav="index" href="index.html">总览</a>
+    <a data-nav="m1" href="m1.html">空间格局</a>
+    <a data-nav="m2" href="m2.html">区域关联</a>
+    <a data-nav="m3" href="m3.html">省际协同</a>
+    <a data-nav="m4" href="m4.html">馆藏与服务</a>
+    <a data-nav="data" href="data.html">数据说明</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button">◐</button>
+</header>
+
+<main class="page" id="app">
+  <div class="empty">正在读取博物馆数据…</div>
+</main>
+
+<footer class="footer">
+  <div class="rule"></div>
+  数据来源：国家文物局全国博物馆年度报告信息系统、2021 年度全国博物馆名录、各馆官网与省市统计公报。完整来源与口径见 <a href="data.html">数据说明</a>。
+</footer>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/china-geo.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/museums.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  var params = new URLSearchParams(location.search);
+  var id = params.get("id");
+  var back = params.get("back") || "";
+  var m = A.byId(id);
+  var root = document.getElementById("app");
+
+  if (!m) {
+    root.innerHTML = '<div class="empty">未找到该博物馆。请从 <a href="m1.html">空间格局</a> 进入。</div>';
+    return;
+  }
+  document.title = m.name + " · 黄河馆脉";
+  var backHref, backLabel;
+  if (back === "index") {
+    backHref = "index.html";
+    backLabel = "← 返回总览";
+  } else if (back === "m4") {
+    backHref = "m4.html";
+    backLabel = "← 返回馆藏与服务";
+  } else if (back === "m2") {
+    backHref = "m2.html";
+    backLabel = "← 返回区域关联";
+  } else if (back === "m3") {
+    backHref = "m3.html";
+    backLabel = "← 返回省际协同";
+  } else if (back === "data") {
+    backHref = "data.html";
+    backLabel = "← 返回数据说明";
+  } else {
+    backHref = "m1.html" + (back ? "?" + back : "");
+    backLabel = "← 返回空间格局";
+  }
+
+  function regionFor(museum) {
+    var list = window.REGIONS || [];
+    var city = museum.city.replace(/市$/, "");
+    return list.find(function (r) {
+      return r.level === "地级" && r.province === museum.province && r.city.replace(/市$/, "") === city;
+    });
+  }
+  var reg = regionFor(m);
+  var cityNote = reg && reg.notes ? (reg.notes.indexOf("城镇") >= 0 ? "；该地收入为城镇居民口径" : "") : "";
+
+  var peerAll = (window.MUSEUMS || []).filter(function (x) {
+    return x.province === m.province && A.normCity(x.city) === A.normCity(m.city);
+  });
+  var peerWith = peerAll.filter(function (x) { return x.visitors != null; })
+    .sort(function (a, b) { return b.visitors - a.visitors; });
+  var cityAvg = peerWith.length ? peerWith.reduce(function (s, x) { return s + x.visitors; }, 0) / peerWith.length : null;
+  var myRank = peerWith.findIndex(function (x) { return x.id === m.id; }) + 1;
+  var peerMax = peerWith.length ? peerWith[0].visitors : null;
+
+  function badge(museum) {
+    var out = '<span class="badge level-' + A.esc(museum.level) + '">' + A.esc(museum.level) + "</span>";
+    out += '<span class="badge">' + A.esc(museum.type) + "</span>";
+    out += '<span class="badge">' + A.esc(museum.province) + " · " + A.esc(museum.city) + "</span>";
+    out += '<span class="badge">' + (museum.free === "是" ? "免费开放" : "收费/未标注") + "</span>";
+    if (museum.inBasin === "否") out += '<span class="badge" style="color:var(--red)">流域边界外</span>';
+    if (museum.inBasin === "待核") out += '<span class="badge">流域口径待核</span>';
+    return out;
+  }
+
+  function kv(label, value) {
+    return "<dt>" + A.esc(label) + "</dt><dd>" + (value == null || value === "" ? "—" : value) + "</dd>";
+  }
+
+  var deep = m.deep;
+  var visits = m.visitors != null ? A.fmt(m.visitors, 1) + "<small>万</small>" : "—";
+  var exh = m.exhibitions != null ? m.exhibitions + "<small>个</small>" : "—";
+  var coll = m.collectionText ? A.esc(m.collectionText) : "—";
+  var share = m.preciousShare;
+
+  var html = "";
+  html += '<div class="detail-head"><div>' +
+    '<a class="back" href="' + backHref + '">' + backLabel + '</a>' +
+    '<h1 class="detail-title">' + A.esc(m.name) + "</h1>" +
+    '<div class="detail-meta">' + badge(m) + "</div>" +
+    "</div></div>";
+
+  html += '<section class="kpis">' +
+    '<div class="kpi"><div class="k-label">年参观量</div><div class="k-value">' + visits + '</div><div class="k-note">' + (m.visitorYear || "—") + " 年</div></div>" +
+    '<div class="kpi"><div class="k-label">展览数</div><div class="k-value">' + exh + '</div><div class="k-note">' + (m.exhibitionYear || "未公开") + "</div></div>" +
+    '<div class="kpi"><div class="k-label">成立年份</div><div class="k-value">' + (m.founded || "—") + '</div><div class="k-note">正式建馆年</div></div>' +
+    '<div class="kpi"><div class="k-label">藏品总量</div><div class="k-value" style="font-size:22px">' + (deep ? coll : "—") + '</div><div class="k-note">' + (deep ? "馆藏深采 13 家" : "未纳入深采") + "</div></div>" +
+    "</section>";
+
+  html += '<div class="detail-grid">';
+
+  html += '<section class="card"><h2 class="section-title">基本信息</h2><dl class="kv-list">' +
+    kv("官方名称", A.esc(m.name)) +
+    kv("所在地区", A.esc(m.province) + " · " + A.esc(m.city)) +
+    kv("博物馆类型", A.esc(m.type)) +
+    kv("质量等级", A.esc(m.level)) +
+    kv("成立年份", (m.founded || "—") + " 年") +
+    kv("免费开放", A.esc(m.free || "—")) +
+    kv("博物馆性质", A.esc(m.nature || "—")) +
+    kv("经纬度", (m.lon != null ? m.lon.toFixed(4) : "—") + ", " + (m.lat != null ? m.lat.toFixed(4) : "—") + '　<span style="color:var(--muted)">WGS84</span>') +
+    "</dl></section>";
+
+  var perCapitaVisits = (m.visitors != null && m.cityPop) ? (m.visitors / m.cityPop) : null;
+  html += '<section class="card"><h2 class="section-title">运营与服务</h2><div class="stat-row">' +
+    '<div class="stat"><div class="s-label">年参观量</div><div class="s-value">' + (m.visitors != null ? A.fmt(m.visitors, 1) + "<small>万</small>" : "—") + '</div></div>' +
+    '<div class="stat"><div class="s-label">年展览数</div><div class="s-value">' + (m.exhibitions != null ? m.exhibitions + "<small>个</small>" : "—") + '</div></div>' +
+    '<div class="stat"><div class="s-label">人均参观次数</div><div class="s-value">' + (perCapitaVisits != null ? A.fmt(perCapitaVisits, 2) + "<small>次/人</small>" : "—") + '</div></div>' +
+    '<div class="stat"><div class="s-label">城市常住人口</div><div class="s-value">' + (m.cityPop != null ? A.fmt(m.cityPop, 1) + "<small>万</small>" : "—") + '</div></div>' +
+    "</div>" +
+    '<p class="card-sub" style="margin-top:12px">人均参观次数 = 年参观量 ÷ 城市常住人口，仅作规模参考。</p>' +
+    (m.visitorYear || m.exhibitionYear ? '<p class="card-sub">参观量年份 ' + (m.visitorYear || "—") + "；展览数年份 " + (m.exhibitionYear || "—") + "。</p>" : "") +
+    "</section>";
+
+  html += "</div><div class=\"detail-grid\" style=\"margin-top:16px\">";
+
+  if (deep) {
+    html += '<section class="card"><h2 class="section-title">馆藏</h2><div class="stat-row">' +
+      '<div class="stat"><div class="s-label">藏品总量</div><div class="s-value" style="font-size:16px">' + A.esc(m.collectionText || "—") + '</div></div>' +
+      '<div class="stat"><div class="s-label">珍贵文物</div><div class="s-value" style="font-size:16px">' + A.esc(m.preciousText || "—") + '</div></div>' +
+      "</div>";
+    if (share != null) {
+      html += '<div style="margin-top:14px"><div class="meter"><span style="width:' + Math.min(100, share) + '%"></span></div>' +
+        '<div class="meter-label"><span>珍贵文物占比</span><span>' + A.pct(share, 1) + '</span></div></div>' +
+        '<p class="card-sub" style="margin-top:6px">占比 = 珍贵文物 ÷ 藏品总量；甘肃博分母为文物藏品 67,320。类别仅有名称、无分项数量。</p>';
+    }
+    if (m.categories && m.categories.length) {
+      html += '<div style="margin-top:12px"><div class="s-label" style="color:var(--muted);font-size:10.5px;margin-bottom:6px">类别（无分项数量）</div><div class="chips">' +
+        m.categories.map(function (c) { return '<span class="chip">' + A.esc(c) + "</span>"; }).join("") + "</div></div>";
+    }
+    if (m.items && m.items.length) {
+      html += '<div style="margin-top:12px"><div class="s-label" style="color:var(--muted);font-size:10.5px;margin-bottom:6px">代表藏品</div><div class="chips">' +
+        m.items.map(function (c) { return '<span class="chip">' + A.esc(c) + "</span>"; }).join("") + "</div></div>";
+    }
+    html += "</section>";
+  } else {
+    html += '<section class="card"><h2 class="section-title">馆藏</h2><div class="empty" style="padding:26px 0">该馆未纳入 13 家馆藏深采，仅保留基础信息与运营数据。<br>馆藏深采用于 M4 馆藏与服务模块。</div></section>';
+  }
+
+  html += '<section class="card"><h2 class="section-title">所在城市经济（' + (m.cityGdpYear || "—") + "）</h2><div class=\"stat-row\">" +
+    '<div class="stat"><div class="s-label">城市 GDP</div><div class="s-value">' + (m.cityGdp != null ? A.fmt(m.cityGdp, 0) + "<small>亿元</small>" : "—") + '</div></div>' +
+    '<div class="stat"><div class="s-label">旅游收入</div><div class="s-value">' + (m.cityTourism != null ? A.fmt(m.cityTourism, 0) + "<small>亿元</small>" : "—") + '</div></div>' +
+    '<div class="stat"><div class="s-label">人均可支配收入</div><div class="s-value">' + (m.cityIncome != null ? A.fmt(m.cityIncome, 0) + "<small>元</small>" : "—") + '</div></div>' +
+    '<div class="stat"><div class="s-label">常住人口</div><div class="s-value">' + (m.cityPop != null ? A.fmt(m.cityPop, 1) + "<small>万</small>" : "—") + '</div></div>' +
+    "</div>" +
+    '<div class="kv-list" style="margin-top:14px">' +
+    kv("人均 GDP", m.cityPerCapitaGdp != null ? A.fmt(m.cityPerCapitaGdp, 2) + " 万元/人" : "—") +
+    kv("旅游收入占 GDP", m.cityTourismShare != null ? A.pct(m.cityTourismShare, 1) : "—") +
+    kv("省份 GDP", m.provGdp != null ? A.fmt(m.provGdp, 0) + " 亿元（" + (m.provGdpYear || "—") + "）" : "—") +
+    "</dl></div>" +
+    (cityNote ? '<p class="card-sub" style="margin-top:8px;color:var(--red)">' + A.esc(cityNote.replace(/^；/, "")) + "</p>" : "") +
+    "</section>";
+
+  html += "</div>";
+
+  html += '<section class="card" style="margin-top:16px"><div class="card-head"><h2>同城对标</h2><span class="hint">' +
+    A.esc(m.city) + " 共 " + peerAll.length + " 家样本馆</span></div>";
+  if (peerWith.length > 1 && m.visitors != null && cityAvg) {
+    html += '<p class="card-sub">该馆年参观量在本市 ' + peerWith.length + " 家样本馆中排第 " + myRank +
+      "；本市样本馆均 " + A.fmt(cityAvg, 1) + " 万，该馆 " + A.fmt(m.visitors, 1) +
+      " 万（约均值的 " + A.fmt(m.visitors / cityAvg, 2) + " 倍）。</p>";
+  } else {
+    html += '<p class="card-sub">本市仅 1 家样本馆，暂无可比同城馆。</p>';
+  }
+  html += '<div class="peer-list">' + peerWith.map(function (x) {
+    var w = peerMax ? Math.max(2, x.visitors / peerMax * 100) : 2;
+    var cls = x.id === m.id ? " current" : "";
+    return '<a class="peer-row' + cls + '" href="' + A.museumUrl(x.id, back) + '">' +
+      "<span>" + A.esc(A.shortMuseumName(x.name)) + "</span>" +
+      '<span class="peer-track"><span class="peer-fill" style="width:' + w.toFixed(1) + '%"></span></span>' +
+      '<span class="peer-val">' + A.fmt(x.visitors, 1) + " 万</span></a>";
+  }).join("") + "</div>";
+  html += '<p class="card-sub" style="margin-top:8px">对比仅限本市样本馆，不是全市博物馆全量。</p></section>';
+
+  html += '<details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-size:12px;color:var(--accent-2);font-weight:600">口径、来源与备注</summary>' +
+    '<div class="notes" style="margin-top:10px;font-size:11px;line-height:1.75;color:var(--muted);word-break:break-word;white-space:pre-wrap">' + A.esc(m.notes || "—") + "</div>" +
+    '<p class="card-sub" style="margin-top:8px">完整来源表与缺失率见 <a href="data.html">数据说明</a>。</p></details>';
+
+  root.innerHTML = html;
+})();
+</script>
+</body>
+</html>

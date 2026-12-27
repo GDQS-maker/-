@@ -1,0 +1,1 @@
+window.DATA_META = {"museumCount":45,"regionCount":43,"provinceCount":9,"cityCount":34,"firstClass":33,"deepCount":13,"totalVisitors":6860.1,"visitorMissing":0,"exhibitionMissing":6,"generated":"2026-11-30"};

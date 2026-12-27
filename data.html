@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据说明 · 黄河馆脉</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="data">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 17c4-6 6 2 9-4s5 1 9-5" stroke="#E7C79B" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3 21c4-6 6 2 9-4s5 1 9-5" stroke="#C07A3A" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">黄河馆脉</span>
+      <span class="brand-sub">Yellow River Museum Atlas</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a data-nav="index" href="index.html">总览</a>
+    <a data-nav="m1" href="m1.html">空间格局</a>
+    <a data-nav="m2" href="m2.html">区域关联</a>
+    <a data-nav="m3" href="m3.html">省际协同</a>
+    <a data-nav="m4" href="m4.html">馆藏与服务</a>
+    <a data-nav="data" href="data.html">数据说明</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button">◐</button>
+</header>
+
+<main class="page">
+  <div class="detail-head">
+    <div>
+      <a class="back" href="index.html">← 返回总览</a>
+      <h1 class="detail-title">数据说明</h1>
+      <p class="card-sub" style="margin:6px 0 0">字段口径、来源、缺失率与使用限制。平台所有图表均可在下方数据表中找到对应数值。</p>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="数据规模">
+    <div class="kpi"><div class="k-label">博物馆</div><div class="k-value">45<small>家</small></div><div class="k-note">9 省区 · 34 市</div></div>
+    <div class="kpi"><div class="k-label">区域行</div><div class="k-value">43<small>行</small></div><div class="k-note">9 省级 + 34 地级</div></div>
+    <div class="kpi"><div class="k-label">来源条目</div><div class="k-value">8<small>条</small></div><div class="k-note">S001–S008</div></div>
+    <div class="kpi"><div class="k-label">馆藏深采</div><div class="k-value">13<small>家</small></div><div class="k-note">其中珍贵文物 12 家</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card span-7">
+      <div class="card-head"><h2>字段与覆盖</h2><span class="hint">缺失不补零</span></div>
+      <div class="table-wrap">
+        <table class="data" id="coverageTable">
+          <thead><tr><th>字段</th><th class="num">覆盖</th><th class="num">覆盖率</th><th>说明</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head"><h2>下载与署名</h2></div>
+      <p class="card-sub">清洗后数据与来源表可直接下载，便于复现。</p>
+      <div class="chips" style="margin-top:8px">
+        <a class="chip" href="data/downloads/00_候选45家名单.csv" download>45 家名单 CSV</a>
+        <a class="chip" href="data/downloads/区域经济.csv" download>区域经济 CSV</a>
+        <a class="chip" href="data/downloads/02_来源表模板.csv" download>来源表 CSV</a>
+        <a class="chip" href="data/downloads/2021年度全国博物馆名录.xlsx" download>官方名录 XLSX</a>
+      </div>
+      <p class="card-sub" style="margin-top:14px">地图边界：© OpenStreetMap contributors，许可 ODbL。地理编码：Photon（OSM 数据，WGS84）。</p>
+      <p class="card-sub">官方名录：国家文物局《2021 年度全国博物馆名录》；等级更新：中国博物馆协会 2024 年第五批国家一级博物馆名单。</p>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head"><h2>口径与限制</h2><span class="hint">报告与图注必须说明</span></div>
+    <div class="grid" style="gap:12px">
+      <div class="span-6">
+        <p class="section-title">时间与指标</p>
+        <ul class="notes" style="font-size:11.5px;color:var(--muted);line-height:1.8;margin:0;padding-left:16px">
+          <li>成立年份取正式建馆/机构成立年；部分馆取前身年（山西博 1919、河南博 1927、甘肃博 1939），部分取现机构年（秦陵 2009、鄂尔多斯 2021、运城 2013）。跨馆时间比较需说明。</li>
+          <li>参观量年份混合：2024 年 38 家、2025 年 6 家、2023 年 1 家。M2 使用 2024 年 GDP 时，需在图注注明年份差异。</li>
+          <li>展览数 6 家未公开：青海省博、藏文化博物院、柳湾、甘肃简牍、宁夏博、西夏陵；鄂尔多斯复检补 19（16 临时 + 3 常设）。</li>
+          <li>甘肃博展览数已加基本陈列（19 个）；内蒙古博已加（15 个）；鄂尔多斯复检补 19（16 临时 + 3 常设）。</li>
+        </ul>
+      </div>
+      <div class="span-6">
+        <p class="section-title">地理与经济口径</p>
+        <ul class="notes" style="font-size:11.5px;color:var(--muted);line-height:1.8;margin:0;padding-left:16px">
+          <li>流域口径：按黄河流经 9 省区选馆，不严格要求馆址在流域边界内；6 家在边界外（四川博、成都博、大同、长治、殷墟、淄博），济南 2 家待核。</li>
+          <li>坐标 WGS84，来自 OSM/Photon；甘南、临汾 2 家为低置信估算，山西青铜与太原市博同址。</li>
+          <li>6 地收入为城镇居民口径：兰州、天水、甘南、银川、固原、长治，不能与"全体居民"直接横比。</li>
+          <li>旅游收入定义混杂（总收入/综合收入/总花费）；太原、运城缺失。成都旅游收入来自中国旅游研究院报告。</li>
+          <li>馆藏类别只有名称、无分项数量，M4 不做树图/堆叠，改用"馆×类别"矩阵。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head"><h2>数据字典（节选）</h2><span class="hint">完整版见 02_数据/01_数据字典.md</span></div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>字段</th><th>单位 / 取值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>博物馆名称</td><td>官方全称</td><td>2021 名录写法；2024 更名在备注保留</td></tr>
+          <tr><td>省份 / 城市</td><td>9 省区 / 34 市</td><td>用于空间筛选与区域关联</td></tr>
+          <tr><td>等级</td><td>一级/二级/三级/未定级</td><td>2021 名录 + 2024 第五批更新</td></tr>
+          <tr><td>成立年份</td><td>四位年份</td><td>正式建馆/机构成立年，口径见备注</td></tr>
+          <tr><td>经度 / 纬度</td><td>WGS84</td><td>OSM/Photon；低置信用备注标注</td></tr>
+          <tr><td>年参观量</td><td>万人次/年</td><td>2024 为主；年份逐行记录</td></tr>
+          <tr><td>展览数</td><td>个/年</td><td>年度陈列展览总数；缺失 7 家</td></tr>
+          <tr><td>藏品总量 / 珍贵文物</td><td>件/套</td><td>13 家深采；山西青铜珍贵文物缺失</td></tr>
+          <tr><td>珍贵文物占比</td><td>%</td><td>珍贵文物 ÷ 藏品总量；甘肃博分母 67,320</td></tr>
+          <tr><td>城市 GDP / 旅游收入</td><td>亿元</td><td>2024 年；旅游收入 2 地缺失</td></tr>
+          <tr><td>人均可支配收入</td><td>元</td><td>6 地为城镇居民口径</td></tr>
+          <tr><td>常住人口</td><td>万人</td><td>2024 年</td></tr>
+          <tr><td>人均 GDP</td><td>万元/人</td><td>GDP ÷ 常住人口</td></tr>
+          <tr><td>旅游收入占 GDP</td><td>%</td><td>旅游收入 ÷ GDP × 100</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head"><h2>来源表</h2><span class="hint">逐条可追溯</span></div>
+    <div class="table-wrap">
+      <table class="data" id="sourceTable">
+        <thead><tr><th>ID</th><th>来源</th><th>字段范围</th><th>覆盖</th><th>访问日期</th><th>链接</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="table-details">
+    <summary>查看全部 45 家博物馆数据表</summary>
+    <div class="table-wrap" style="margin-top:10px">
+      <table class="data" id="allTable">
+        <thead><tr>
+          <th>博物馆</th><th>省市</th><th>等级</th><th class="num">成立</th><th class="num">参观量 / 万</th><th class="num">年份</th>
+          <th class="num">展览</th><th>藏品总量</th><th class="num">珍贵占比</th><th class="num">城市 GDP / 亿元</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<footer class="footer">
+  <div class="rule"></div>
+  本平台为《人工智能导论》实验四课程作业。数据仅用于教学分析，不构成官方统计口径。地图 © OpenStreetMap contributors (ODbL)。
+</footer>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/china-geo.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/museums.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  var M = window.MUSEUMS || [];
+  var R = window.REGIONS || [];
+  var S = window.SOURCES || [];
+
+  function count(fn) { return M.filter(fn).length; }
+  function row(label, n, total, note) {
+    var rate = total ? (n / total * 100) : 0;
+    return "<tr><td>" + A.esc(label) + "</td><td class=\"num\">" + n + " / " + total + "</td><td class=\"num\">" + A.pct(rate, 1) + "</td><td>" + A.esc(note) + "</td></tr>";
+  }
+
+  var coverage = [
+    row("成立年份", count(function (m) { return m.founded != null; }), M.length, "1919–2021；口径见备注"),
+    row("经纬度（WGS84）", count(function (m) { return m.lon != null && m.lat != null; }), M.length, "32 高 / 11 中 / 2 低"),
+    row("年参观量", count(function (m) { return m.visitors != null; }), M.length, "2024 年 38、2025 年 6、2023 年 1"),
+    row("展览数", count(function (m) { return m.exhibitions != null; }), M.length, "6 家未公开；鄂尔多斯已补"),
+    row("馆藏总量", count(function (m) { return m.collectionTotal != null; }), M.length, "13 家深采（占 28.9%）"),
+    row("珍贵文物数", count(function (m) { return m.precious != null; }), M.length, "山西青铜缺失"),
+    row("城市 GDP", count(function (m) { return m.cityGdp != null; }), M.length, "2024 年"),
+    row("城市旅游收入", count(function (m) { return m.cityTourism != null; }), M.length, "太原 2 馆、运城 1 馆缺失"),
+    row("城市人均可支配收入", count(function (m) { return m.cityIncome != null; }), M.length, "6 地为城镇口径"),
+    row("城市常住人口", count(function (m) { return m.cityPop != null; }), M.length, "2024 年")
+  ];
+  document.querySelector("#coverageTable tbody").innerHTML = coverage.join("");
+
+  var sourceRows = S.map(function (s) {
+    var link = s.url && /^https?:/.test(s.url) ? '<a href="' + A.esc(s.url) + '" target="_blank" rel="noopener">打开</a>' : A.esc(s.url || "—");
+    return "<tr><td>" + A.esc(s.id) + "</td><td>" + A.esc(s.name) + "</td><td>" + A.esc(s.fields) + "</td><td>" + A.esc(s.coverage) + "</td><td>" + A.esc(s.date) + "</td><td>" + link + "</td></tr>";
+  });
+  document.querySelector("#sourceTable tbody").innerHTML = sourceRows.join("");
+
+  var allRows = M.map(function (m) {
+    return "<tr>" +
+      '<td><a href="' + A.museumUrl(m.id, "data") + '">' + A.esc(m.name) + "</a></td>" +
+      "<td>" + A.esc(m.province) + " · " + A.esc(m.city) + "</td>" +
+      '<td><span class="badge level-' + A.esc(m.level) + '">' + A.esc(m.level) + "</span></td>" +
+      '<td class="num">' + (m.founded || "—") + "</td>" +
+      '<td class="num">' + (m.visitors != null ? A.fmt(m.visitors, 1) : "—") + "</td>" +
+      '<td class="num">' + (m.visitorYear || "—") + "</td>" +
+      '<td class="num">' + (m.exhibitions != null ? m.exhibitions : "—") + "</td>" +
+      "<td>" + A.esc(m.collectionText || "—") + "</td>" +
+      '<td class="num">' + (m.preciousShare != null ? A.pct(m.preciousShare, 1) : "—") + "</td>" +
+      '<td class="num">' + (m.cityGdp != null ? A.fmt(m.cityGdp, 0) : "—") + "</td>" +
+      "</tr>";
+  });
+  document.querySelector("#allTable tbody").innerHTML = allRows.join("");
+})();
+</script>
+</body>
+</html>

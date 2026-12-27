@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄河馆脉 · M2 区域关联</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="m2">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 17c4-6 6 2 9-4s5 1 9-5" stroke="#E7C79B" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3 21c4-6 6 2 9-4s5 1 9-5" stroke="#C07A3A" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">黄河馆脉</span>
+      <span class="brand-sub">Yellow River Museum Atlas</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a data-nav="index" href="index.html">总览</a>
+    <a data-nav="m1" href="m1.html">空间格局</a>
+    <a data-nav="m2" href="m2.html">区域关联</a>
+    <a data-nav="m3" href="m3.html">省际协同</a>
+    <a data-nav="m4" href="m4.html">馆藏与服务</a>
+    <a data-nav="data" href="data.html">数据说明</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button">◐</button>
+</header>
+
+<main class="page">
+  <div class="detail-head">
+    <div>
+      <a class="back" href="index.html">← 返回总览</a>
+      <h1 class="detail-title">M2 区域关联</h1>
+      <p class="card-sub" style="margin:6px 0 0">博物馆资源与城市经济是否匹配？散点看总体关系，发散条看"热度高于/低于经济水平"的城市。</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><b>核心结论</b>GDP 与参观量中等相关（r=0.56）；西安 +3.38σ 热度最高，成都 −3.14σ 偏低；经济强不等于博物馆热。</div>
+
+  <section class="filters" aria-label="筛选">
+    <div class="field">
+      <label for="fProvince">省份</label>
+      <select id="fProvince"><option value="">全部</option></select>
+    </div>
+    <div class="field">
+      <label for="fType">类型</label>
+      <select id="fType"><option value="">全部</option></select>
+    </div>
+    <div class="field">
+      <label for="fLevel">等级</label>
+      <select id="fLevel">
+        <option value="">全部</option><option value="一级">一级</option><option value="二级">二级</option>
+        <option value="三级">三级</option><option value="未定级">未定级</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fQ">搜索城市</label>
+      <input id="fQ" type="search" placeholder="如 西安 / 洛阳">
+    </div>
+    <button class="btn ghost" id="fReset" type="button">重置</button>
+  </section>
+
+  <section class="kpis" aria-label="区域关联指标">
+    <div class="kpi"><div class="k-label">城市数</div><div class="k-value" id="kCities">34<small>个</small></div><div class="k-note">当前筛选后有馆城市</div></div>
+    <div class="kpi"><div class="k-label">GDP–参观量相关</div><div class="k-value" id="kR">0.56</div><div class="k-note">Pearson r；不等于因果</div></div>
+    <div class="kpi"><div class="k-label">热度高于经济</div><div class="k-value" id="kPos">—</div><div class="k-note">z 参观量 > z GDP</div></div>
+    <div class="kpi"><div class="k-label">最大错位</div><div class="k-value" id="kMax" style="font-size:22px">—</div><div class="k-note" id="kMin">—</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card span-7">
+      <div class="card-head"><h2>城市 GDP × 参观量</h2><span class="hint">双对数轴；点大小 = 馆数</span></div>
+      <div id="scatter" class="chart" style="height:440px"></div>
+      <div class="explain"><b>怎么看：</b>右上 = 经济强、热度高；左上 = 经济弱、热度高；右下 = 经济强、热度低；左下 = 双低。参考线为城市中位数；点任意气泡可看城市详情。</div>
+      <div class="quad-counts" id="quadCounts"></div>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head"><h2>热度 − 经济错位</h2><span class="hint">z 参观量 − z GDP</span></div>
+      <div class="legend" style="margin:0 0 4px">
+        <span class="item"><span class="swatch" style="background:var(--series)"></span>高于经济水平</span>
+        <span class="item"><span class="swatch" style="background:var(--red)"></span>低于经济水平</span>
+      </div>
+      <div id="mismatch" class="chart" style="height:415px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>经济规模 × 馆数</h2><span class="hint">供给端；点大小 = 参观量</span></div>
+      <div id="supply" class="chart" style="height:330px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>旅游依赖度 Top 12</h2><span class="hint">旅游收入 ÷ GDP；太原、运城缺失</span></div>
+      <div id="tourism" class="chart" style="height:330px"></div>
+    </section>
+  </div>
+
+  <details class="table-details">
+    <summary id="tableSummary">查看 34 个城市数据表</summary>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th>城市</th><th>省份</th><th class="num">GDP / 亿元</th><th class="num">参观量 / 万</th><th class="num">馆数</th><th class="num">旅游占 GDP</th><th class="num">错位 / σ</th><th>进入 M1</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<div class="drawer-mask" id="cityMask"></div>
+<aside class="drawer" id="cityDrawer" aria-hidden="true" aria-label="城市详情">
+  <div class="drawer-head">
+    <div><h2 id="cityName">—</h2><div class="sub" id="citySub">—</div></div>
+    <button class="drawer-close" id="cityClose" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="drawer-body" id="cityBody"></div>
+</aside>
+
+<footer class="footer">
+  <div class="rule"></div>
+  城市 GDP、旅游收入、人口为 2024 年；参观量年份 2023–2025，详见 <a href="data.html">数据说明</a>。相关分析为横截面 34 城市，样本有限；错位是相对指标，不代表绩效好坏。
+</footer>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/china-geo.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/museums.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  var museums = window.MUSEUMS || [];
+  var state = { province: "", type: "", level: "", q: "" };
+  var params = new URLSearchParams(location.search);
+  var initialCity = params.get("city") || "";
+  ["province", "type", "level", "q"].forEach(function (k) {
+    if (params.get(k)) state[k] = params.get(k);
+  });
+
+  var el = {
+    province: document.getElementById("fProvince"),
+    type: document.getElementById("fType"),
+    level: document.getElementById("fLevel"),
+    q: document.getElementById("fQ"),
+    reset: document.getElementById("fReset")
+  };
+  A.provinceList().forEach(function (p) { var o = document.createElement("option"); o.value = p; o.textContent = p; el.province.appendChild(o); });
+  A.typeList().forEach(function (t) { var o = document.createElement("option"); o.value = t; o.textContent = t; el.type.appendChild(o); });
+  el.province.value = state.province; el.type.value = state.type; el.level.value = state.level; el.q.value = state.q;
+
+  function syncUrl() {
+    var p = new URLSearchParams();
+    Object.keys(state).forEach(function (k) { if (state[k]) p.set(k, state[k]); });
+    if (openCityName) p.set("city", openCityName);
+    var qs = p.toString();
+    history.replaceState(null, "", "m2.html" + (qs ? "?" + qs : ""));
+  }
+
+  function sign(v, d) { return v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(d === undefined ? 2 : d); }
+
+  function quadCounts(cities) {
+    var pts = cities.filter(function (c) { return c.gdp > 0 && c.visitors > 0; });
+    if (!pts.length) return { hh: 0, hl: 0, lh: 0, ll: 0 };
+    var mg = A.median(pts.map(function (c) { return c.gdp; }));
+    var mv = A.median(pts.map(function (c) { return c.visitors; }));
+    var out = { hh: 0, hl: 0, lh: 0, ll: 0 };
+    pts.forEach(function (c) {
+      var hg = c.gdp >= mg, hv = c.visitors >= mv;
+      if (hg && hv) out.hh++;
+      else if (hg) out.hl++;
+      else if (hv) out.lh++;
+      else out.ll++;
+    });
+    return out;
+  }
+
+  var scatter, mismatch, supply, tourism;
+  var lastCities = [];
+  var openCityName = "";
+
+  function openCity(name) {
+    var c = lastCities.find(function (x) { return x.city === name; });
+    if (!c) return;
+    var peers = museums.filter(function (m) {
+      return m.province === c.province && A.normCity(m.city) === A.normCity(c.city);
+    }).sort(function (a, b) { return (b.visitors || 0) - (a.visitors || 0); });
+
+    document.getElementById("cityName").textContent = c.city;
+    document.getElementById("citySub").textContent = c.province + " · 样本馆 " + c.count + " 家";
+
+    var stats = [
+      ["城市 GDP", c.gdp != null ? A.fmt(c.gdp, 0) + " 亿元" : "—"],
+      ["样本馆参观量", c.visitors ? A.fmt(c.visitors, 1) + " 万" : "—"],
+      ["旅游收入", c.tourism != null ? A.fmt(c.tourism, 0) + " 亿元" : "—"],
+      ["旅游占 GDP", c.tourismShare != null ? A.pct(c.tourismShare, 1) : "—"],
+      ["人均 GDP", c.perCapitaGdp != null ? A.fmt(c.perCapitaGdp, 2) + " 万元" : "—"],
+      ["常住人口", c.pop != null ? A.fmt(c.pop, 1) + " 万" : "—"],
+      ["人均可支配收入", c.income != null ? A.fmt(c.income, 0) + " 元" : "—"],
+      ["热度−经济", c.mismatch != null ? sign(c.mismatch, 2) + "σ" : "—"]
+    ];
+    var html = '<div class="drawer-stats">' + stats.map(function (s) {
+      return '<div class="stat"><div class="s-label">' + A.esc(s[0]) + '</div><div class="s-value">' + A.esc(s[1]) + "</div></div>";
+    }).join("") + "</div>";
+    if (c.mismatch != null) {
+      html += '<div class="explain"><b>怎么读：</b>' + (c.mismatch > 0 ? "该市博物馆热度高于其经济规模（" : "该市博物馆热度低于其经济规模（") + sign(c.mismatch, 2) + "σ）。错位是相对指标，不代表绩效好坏。</div>";
+    }
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px"><b style="font-size:12px;color:var(--ink)">本市样本馆</b>' +
+      '<a class="btn" href="m1.html?q=' + encodeURIComponent(c.city) + '">在 M1 查看</a></div>';
+    html += '<div class="drawer-museums">' + peers.map(function (m) {
+      return '<a class="drawer-museum" href="' + A.museumUrl(m.id, "m2") + '"><span>' + A.esc(A.shortMuseumName(m.name)) + '</span><span class="badge level-' + A.esc(m.level) + '">' + A.esc(m.level) + "</span></a>";
+    }).join("") + "</div>";
+
+    document.getElementById("cityBody").innerHTML = html;
+    openCityName = c.city;
+    syncUrl();
+    document.getElementById("cityDrawer").classList.add("open");
+    document.getElementById("cityMask").classList.add("open");
+    document.getElementById("cityDrawer").setAttribute("aria-hidden", "false");
+  }
+
+  function closeCity() {
+    openCityName = "";
+    syncUrl();
+    document.getElementById("cityDrawer").classList.remove("open");
+    document.getElementById("cityMask").classList.remove("open");
+    document.getElementById("cityDrawer").setAttribute("aria-hidden", "true");
+  }
+
+  function render() {
+    var cities = A.aggregateCities(museums, state);
+    lastCities = cities;
+    var valid = cities.filter(function (c) { return c.gdp > 0 && c.visitors > 0; });
+    var r = A.pearson(valid.map(function (c) { return c.gdp; }), valid.map(function (c) { return c.visitors; }));
+    var mism = valid.filter(function (c) { return c.mismatch != null; });
+    var pos = mism.filter(function (c) { return c.mismatch > 0; }).length;
+    var hi = mism.slice().sort(function (a, b) { return b.mismatch - a.mismatch; })[0];
+    var lo = mism.slice().sort(function (a, b) { return a.mismatch - b.mismatch; })[0];
+
+    document.getElementById("kCities").innerHTML = cities.length + "<small>个</small>";
+    document.getElementById("kR").textContent = r == null ? "—" : r.toFixed(2);
+    document.getElementById("kPos").innerHTML = pos + "<small>城</small>";
+    document.getElementById("kMax").textContent = hi ? hi.city + " " + sign(hi.mismatch, 1) + "σ" : "—";
+    document.getElementById("kMin").textContent = lo ? "最低 " + lo.city + " " + sign(lo.mismatch, 1) + "σ" : "—";
+    var qc = quadCounts(valid);
+    document.getElementById("quadCounts").innerHTML =
+      '<span class="quad-chip">高经济·高热度 ' + qc.hh + " 城</span>" +
+      '<span class="quad-chip">高经济·低热度 ' + qc.hl + " 城</span>" +
+      '<span class="quad-chip">低经济·高热度 ' + qc.lh + " 城</span>" +
+      '<span class="quad-chip">低经济·低热度 ' + qc.ll + " 城</span>";
+
+    scatter = A.setChart("scatter", A.m2ScatterOption(cities));
+    scatter.off("click");
+    scatter.on("click", function (p) {
+      if (p.data && p.data.name) openCity(p.data.name);
+    });
+
+    mismatch = A.setChart("mismatch", A.m2MismatchOption(cities));
+    mismatch.off("click");
+    mismatch.on("click", function (p) {
+      if (p.data && p.data.name) openCity(p.data.name);
+    });
+
+    supply = A.setChart("supply", A.m2SupplyOption(cities));
+    supply.off("click");
+    supply.on("click", function (p) {
+      if (p.data && p.data.name) openCity(p.data.name);
+    });
+
+    tourism = A.setChart("tourism", A.m2TourismOption(cities));
+    tourism.off("click");
+    tourism.on("click", function (p) {
+      if (p.data && p.data.name) openCity(p.data.name);
+    });
+
+    document.getElementById("tbody").innerHTML = cities.map(function (c) {
+      return "<tr>" +
+        "<td>" + A.esc(c.city) + "</td>" +
+        "<td>" + A.esc(c.province) + "</td>" +
+        '<td class="num">' + (c.gdp != null ? A.fmt(c.gdp, 0) : "—") + "</td>" +
+        '<td class="num">' + (c.visitors ? A.fmt(c.visitors, 1) : "—") + "</td>" +
+        '<td class="num">' + c.count + "</td>" +
+        '<td class="num">' + (c.tourismShare != null ? A.pct(c.tourismShare, 1) : "—") + "</td>" +
+        '<td class="num">' + (c.mismatch != null ? sign(c.mismatch, 2) + "σ" : "—") + "</td>" +
+        '<td><a href="m1.html?q=' + encodeURIComponent(c.city) + '">查看</a></td>' +
+        "</tr>";
+    }).join("");
+    document.getElementById("tableSummary").textContent = "查看 " + cities.length + " 个城市数据表";
+    syncUrl();
+  }
+
+  function bind() {
+    [["province", el.province], ["type", el.type], ["level", el.level], ["q", el.q]].forEach(function (pair) {
+      pair[1].addEventListener("input", function () { state[pair[0]] = pair[1].value.trim(); render(); });
+      pair[1].addEventListener("change", function () { state[pair[0]] = pair[1].value.trim(); render(); });
+    });
+    el.reset.addEventListener("click", function () {
+      state = { province: "", type: "", level: "", q: "" };
+      el.province.value = ""; el.type.value = ""; el.level.value = ""; el.q.value = "";
+      render();
+    });
+  }
+
+  document.getElementById("cityMask").addEventListener("click", closeCity);
+  document.getElementById("cityClose").addEventListener("click", closeCity);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCity(); });
+
+  bind();
+  render();
+  if (initialCity) openCity(initialCity);
+  window.__render = render;
+})();
+</script>
+</body>
+</html>

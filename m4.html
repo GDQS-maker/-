@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄河馆脉 · M4 馆藏与服务</title>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="m4">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 17c4-6 6 2 9-4s5 1 9-5" stroke="#E7C79B" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3 21c4-6 6 2 9-4s5 1 9-5" stroke="#C07A3A" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">黄河馆脉</span>
+      <span class="brand-sub">Yellow River Museum Atlas</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <a data-nav="index" href="index.html">总览</a>
+    <a data-nav="m1" href="m1.html">空间格局</a>
+    <a data-nav="m2" href="m2.html">区域关联</a>
+    <a data-nav="m3" href="m3.html">省际协同</a>
+    <a data-nav="m4" href="m4.html">馆藏与服务</a>
+    <a data-nav="data" href="data.html">数据说明</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button">◐</button>
+</header>
+
+<main class="page">
+  <div class="detail-head">
+    <div>
+      <a class="back" href="index.html">← 返回总览</a>
+      <h1 class="detail-title">M4 馆藏与服务</h1>
+      <p class="card-sub" style="margin:6px 0 0">13 家重点馆的馆藏规模与服务能力如何？类别只有名称、没有分项数量，因此用"有无矩阵"而不是构成比例图。</p>
+    </div>
+  </div>
+
+  <div class="takeaway"><b>核心结论</b>总量最大不等于珍贵占比最高：甘肃省博 77.5%，陕历博 1.2%；13 家藏品合计 328.6 万件/套。</div>
+
+  <section class="kpis" aria-label="馆藏与服务指标">
+    <div class="kpi"><div class="k-label">馆藏深采</div><div class="k-value" id="kCount">13<small>家</small></div><div class="k-note">要求 ≥10 家</div></div>
+    <div class="kpi"><div class="k-label">藏品总量合计</div><div class="k-value" id="kTotal" style="font-size:23px">—</div><div class="k-note">各馆自报，口径不一</div></div>
+    <div class="kpi"><div class="k-label">珍贵文物合计</div><div class="k-value" id="kPrecious" style="font-size:23px">—</div><div class="k-note">12 家；山西青铜缺失</div></div>
+    <div class="kpi"><div class="k-label">珍贵文物占比中位数</div><div class="k-value" id="kMedian">—</div><div class="k-note">12 家可计算</div></div>
+  </section>
+
+  <section class="card cmp-card" aria-label="馆藏对比">
+    <div class="card-head"><h2>馆藏对比</h2><span class="hint">点选 2–3 家馆并排看；最多 3 家</span></div>
+    <div class="cmp-chips" id="cmpChips"></div>
+    <div id="cmpBody"></div>
+    <p class="card-sub" style="margin-top:8px">总量看规模，占比看结构；占比高不等于总量大。</p>
+  </section>
+
+  <div class="grid">
+    <section class="card span-6">
+      <div class="card-head"><h2>藏品总量</h2><span class="hint">对数轴；13 家</span></div>
+      <div id="collection" class="chart" style="height:430px"></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head"><h2>珍贵文物占比</h2><span class="hint">珍贵 ÷ 总量；12 家</span></div>
+      <div id="share" class="chart" style="height:430px"></div>
+      <p class="card-sub" style="margin-top:2px">甘肃博分母为文物藏品 67,320，非藏品资源 89,000。</p>
+    </section>
+
+    <section class="card span-7">
+      <div class="card-head"><h2>类别覆盖矩阵</h2><span class="hint">有/无，不代表数量</span></div>
+      <div class="legend" style="margin:0 0 4px">
+        <span class="item"><span class="swatch" style="background:var(--series)"></span>该类有藏品</span>
+        <span class="item"><span class="swatch" style="background:var(--surface-2);border:1px solid var(--line)"></span>未列</span>
+      </div>
+      <div id="matrix" class="chart" style="height:470px"></div>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head"><h2>藏品规模 × 珍贵占比</h2><span class="hint">点大小 = 参观量</span></div>
+      <div id="scatter" class="chart" style="height:470px"></div>
+    </section>
+
+    <section class="card span-12">
+      <div class="card-head"><h2>类别覆盖排行</h2><span class="hint">13 家馆中有多少家覆盖该类别；仅表示“有无”，不表示数量</span></div>
+      <div id="catCount" class="chart" style="height:300px"></div>
+    </section>
+  </div>
+
+  <details class="table-details">
+    <summary>查看 13 家馆藏数据表</summary>
+    <div class="table-wrap" style="margin-top:10px">
+      <table class="data">
+        <thead>
+          <tr><th>博物馆</th><th>省市</th><th class="num">藏品总量</th><th class="num">珍贵文物</th><th class="num">占比</th><th class="num">参观量 / 万</th><th class="num">类别组</th><th>详情</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<footer class="footer">
+  <div class="rule"></div>
+  藏品与珍贵文物数为各馆 2024 年度年报为主，部分为 2020/2021/2025 年口径；类别仅记录名称，无分项数量。详见 <a href="data.html">数据说明</a>。
+</footer>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/china-geo.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/museums.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  var deep = (window.MUSEUMS || []).filter(function (m) { return m.deep; });
+
+  var total = deep.reduce(function (s, m) { return s + (m.collectionTotal || 0); }, 0);
+  var precious = deep.reduce(function (s, m) { return s + (m.precious || 0); }, 0);
+  var shares = deep.filter(function (m) { return m.preciousShare != null; }).map(function (m) { return m.preciousShare; });
+  var med = A.median(shares);
+
+  document.getElementById("kCount").innerHTML = deep.length + "<small>家</small>";
+  document.getElementById("kTotal").innerHTML = A.fmt(total / 10000, 1) + "<small>万件</small>";
+  document.getElementById("kPrecious").innerHTML = A.fmt(precious / 10000, 1) + "<small>万件</small>";
+  document.getElementById("kMedian").textContent = med == null ? "—" : A.pct(med, 1);
+
+  var cmpParam = new URLSearchParams(location.search).get("cmp");
+  var selected = cmpParam ? cmpParam.split(",").filter(function (id) {
+    return deep.some(function (m) { return m.id === id; });
+  }).slice(0, 3) : ["T006", "T018", "T041"];
+  if (!selected.length) selected = ["T006", "T018", "T041"];
+
+  function renderCompare() {
+    var chips = deep.map(function (m) {
+      var on = selected.indexOf(m.id) >= 0;
+      return '<button class="cmp-chip' + (on ? " on" : "") + '" data-id="' + m.id + '" aria-pressed="' + on + '">' +
+        A.esc(A.shortMuseumName(m.name)) + "</button>";
+    }).join("");
+    document.getElementById("cmpChips").innerHTML = chips;
+
+    var chosen = selected.map(function (id) { return deep.find(function (m) { return m.id === id; }); }).filter(Boolean);
+    try {
+      var up = new URLSearchParams(location.search);
+      up.set("cmp", selected.join(","));
+      history.replaceState(null, "", "m4.html?" + up.toString());
+    } catch (e) {}
+    if (chosen.length < 2) {
+      document.getElementById("cmpBody").innerHTML = '<div class="cmp-empty">再选 ' + (2 - chosen.length) + " 家馆即可并排对比。</div>";
+      return;
+    }
+
+    var rows = [
+      { label: "藏品总量", get: function (m) { return m.collectionTotal; }, fmt: function (v) { return A.fmt(v, 0); } },
+      { label: "珍贵文物", get: function (m) { return m.precious; }, fmt: function (v) { return A.fmt(v, 0); } },
+      { label: "珍贵占比", get: function (m) { return m.preciousShare; }, fmt: function (v) { return A.pct(v, 1); } },
+      { label: "年参观量 / 万", get: function (m) { return m.visitors; }, fmt: function (v) { return A.fmt(v, 1); } },
+      { label: "类别组数", get: function (m) { return A.groupCategories(m).size; }, fmt: function (v) { return v + " 组"; } }
+    ];
+
+    var html = '<div class="table-wrap"><table class="cmp-table"><thead><tr><th>指标</th>';
+    chosen.forEach(function (m) {
+      html += '<th><a href="' + A.museumUrl(m.id, "m4") + '">' + A.esc(A.shortMuseumName(m.name)) + "</a></th>";
+    });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      var vals = chosen.map(function (m) { return row.get(m); });
+      var max = Math.max.apply(null, vals.filter(function (v) { return v != null; }).concat([-Infinity]));
+      html += "<tr><td>" + A.esc(row.label) + "</td>";
+      chosen.forEach(function (m, i) {
+        var v = vals[i];
+        var best = v != null && v === max && chosen.length > 1;
+        html += '<td class="' + (best ? "best" : "") + '">' + (v != null ? row.fmt(v) : "—") + "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table></div>";
+    document.getElementById("cmpBody").innerHTML = html;
+  }
+
+  document.getElementById("cmpChips").addEventListener("click", function (e) {
+    var btn = e.target.closest(".cmp-chip");
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    var idx = selected.indexOf(id);
+    if (idx >= 0) {
+      selected.splice(idx, 1);
+    } else {
+      if (selected.length >= 3) selected.shift();
+      selected.push(id);
+    }
+    renderCompare();
+  });
+  renderCompare();
+
+  var collChart = A.setChart("collection", A.m4CollectionOption(deep));
+  collChart.off("click");
+  collChart.on("click", function (p) {
+    if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "m4");
+  });
+
+  var shareChart = A.setChart("share", A.m4ShareOption(deep));
+  shareChart.off("click");
+  shareChart.on("click", function (p) {
+    var name = p.data && p.data.name;
+    var hit = deep.find(function (m) { return A.shortMuseumName(m.name) === name; });
+    if (hit) location.href = A.museumUrl(hit.id, "m4");
+  });
+
+  var matrix = A.setChart("matrix", A.m4MatrixOption(deep));
+  matrix.off("click");
+  matrix.on("click", function (p) {
+    if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "m4");
+  });
+
+  var sc = A.setChart("scatter", A.m4ScatterOption(deep));
+  sc.off("click");
+  sc.on("click", function (p) {
+    if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "m4");
+  });
+
+  A.setChart("catCount", A.m4CategoryCountOption(deep));
+
+  document.getElementById("tbody").innerHTML = deep.map(function (m) {
+    return "<tr>" +
+      "<td>" + A.esc(A.shortMuseumName(m.name)) + "</td>" +
+      "<td>" + A.esc(m.province) + " · " + A.esc(m.city) + "</td>" +
+      '<td class="num">' + A.esc(m.collectionText || "—") + "</td>" +
+      '<td class="num">' + A.esc(m.preciousText || "—") + "</td>" +
+      '<td class="num">' + (m.preciousShare != null ? A.pct(m.preciousShare, 2) : "—") + "</td>" +
+      '<td class="num">' + (m.visitors != null ? A.fmt(m.visitors, 1) : "—") + "</td>" +
+      '<td class="num">' + (m.categories ? A.groupCategories(m).size : "—") + "</td>" +
+      '<td><a href="' + A.museumUrl(m.id, "m4") + '">查看</a></td>' +
+      "</tr>";
+  }).join("");
+
+  window.__render = function () {
+    collChart = A.setChart("collection", A.m4CollectionOption(deep));
+    collChart.off("click");
+    collChart.on("click", function (p) {
+      if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "m4");
+    });
+    shareChart = A.setChart("share", A.m4ShareOption(deep));
+    shareChart.off("click");
+    shareChart.on("click", function (p) {
+      var name = p.data && p.data.name;
+      var hit = deep.find(function (m) { return A.shortMuseumName(m.name) === name; });
+      if (hit) location.href = A.museumUrl(hit.id, "m4");
+    });
+    matrix = A.setChart("matrix", A.m4MatrixOption(deep));
+    matrix.off("click");
+    matrix.on("click", function (p) {
+      if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "m4");
+    });
+    sc = A.setChart("scatter", A.m4ScatterOption(deep));
+    sc.off("click");
+    sc.on("click", function (p) {
+      if (p.data && p.data.id) location.href = A.museumUrl(p.data.id, "m4");
+    });
+    A.setChart("catCount", A.m4CategoryCountOption(deep));
+  };
+})();
+</script>
+</body>
+</html>
